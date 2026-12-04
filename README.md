@@ -1,50 +1,32 @@
-# ✦ Momentum — AI Career Operating System
+# Momentum: job application tracker
 
-> *"Your career, understood. Stop applying blindly. Understand where you fit, what you're missing, and what you could become next."*
+**Live:** https://momentum-job-tracker.vercel.app (sign-in required: Google, GitHub or phone)
 
-Momentum transforms career development from blind, high-volume applying into an intelligent, evidence-grounded workflow:
-**Discover → Understand → Prepare → Apply → Track → Improve → Get Hired**
+Momentum keeps every job application visible as a next action. You add the roles you applied to, move them through stages, and see where your search is stalling.
 
----
+## What works
 
-## 🌟 Key Features
+| Feature | Where |
+|---|---|
+| Add, edit and delete applications, stored in Postgres per user | Home |
+| **Stage timeline** (Wishlist, Applied, Interview, Offer, Closed) | Home → Stage Timeline |
+| **Kanban board**: one column per stage; open a card and move it to another stage with the stage buttons | Home → Kanban Board |
+| Insights: response rate, pipeline by stage, weekly activity | /insights |
+| Saved job alerts (create and list) | /alerts |
+| Profile, skills and projects | /settings |
+| Sign-in with Firebase (Google, GitHub, phone) | /login |
 
-### 1. 🧊 Interactive 3D Career Object & Orbit (`Three.js`)
-- Real-time WebGL multifaceted glass hyper-crystal representing the candidate's career state.
-- **Physical Damping & Cursor Tilt**: Responds with fluid parallax and smooth rotation toward user coordinates.
-- **Career Orbit**: 8 rotating beacons (`Skills`, `Projects`, `Experience`, `Opportunities`, `Goals`, `Applications`, `Growth`, `Insights`) projecting 2D telemetry on hover.
+## What is not built
 
-### 2. 🧬 Career Digital Twin & Multi-Domain Skill DNA
-- Evaluates capabilities across 6 technical domains:
-  - Frontend Development
-  - Backend Development
-  - Databases & Storage
-  - Cloud Infrastructure
-  - AI Engineering
-  - DevOps & Quality
-- **Evidence Matrix**: Directly correlates claimed skills to verified portfolio repositories with `[User-Provided]`, `[Verified Evidence]`, and `[AI Inference]` provenance badging.
+The **Career Intelligence** screens (Career Digital Twin, Career Time Machine, Reverse Job Search, job-description "truth layer", recruiter simulation) and the 3D career object on the home page are **concept mock-ups**. They show sample output; they are not working features. Treat them as a design exploration, not as functionality.
 
-### 3. ⏳ Career Time Machine ("What-If?" Simulation)
-- Simulates future capabilities when adding new technologies (e.g. `+AWS`, `+Docker`, `+LangChain`).
-- Outputs before-and-after score deltas, newly unlocked capabilities, and recommended project roadmaps without modifying active profiles.
+Also not built yet:
+- Drag-and-drop on the Kanban board (cards move with the stage buttons)
+- A guest or demo mode, so the app currently needs a sign-in
 
-### 4. 🧭 Reverse Job Search
-- *"What jobs are looking for someone like me?"*
-- Discovers high-alignment market roles by querying requirements that match the candidate's actual projects and code skills.
+## AI use
 
-### 5. 🔍 Job Description Truth Layer & Recruiter Perspective
-- Deconstructs job postings into:
-  - **Core Requirements** (mandatory prerequisites)
-  - **Secondary Requirements**
-  - **Nice-to-Have**
-  - **AI-Inferred Competencies** (implicit responsibilities)
-- **Application Strategy Simulator**: Compares Strategy A (Apply Now), Strategy B (Build Evidence First), and Strategy C (Tailor Resume).
-- **Recruiter Perspective Simulation**: Anticipated review impressions and interview questions.
-
-### 6. 📋 Cinematic Stage Timeline & Kanban Board
-- Dual-mode application tracker:
-  - **Stage Timeline**: Visual linear progression (`Applied` ➔ `Screening` ➔ `Interview` ➔ `Offer` ➔ `Closed`).
-  - **Kanban Board**: Drag-and-drop workflow with days-in-stage cadence and next-action reminders.
+Built with the AI tools **Replit**, **Lovable** and **Antigravity**, together with my own coding.
 
 ---
 

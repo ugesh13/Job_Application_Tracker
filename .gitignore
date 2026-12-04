@@ -55,3 +55,11 @@ Thumbs.db
 .env.local
 serviceAccountKey.json
 *.pem
+
+# AI-builder workspace files (not part of the app)
+.replit
+.replitignore
+replit.md
+.agents/
+.conversation/
+skills-lock.json
