@@ -10,7 +10,7 @@ Momentum keeps every job application visible as a next action. You add the roles
 |---|---|
 | Add, edit and delete applications, stored in Postgres per user | Home |
 | **Stage timeline** (Wishlist, Applied, Interview, Offer, Closed) | Home → Stage Timeline |
-| **Kanban board**: one column per stage; open a card and move it to another stage with the stage buttons | Home → Kanban Board |
+| **Kanban board**: one column per stage; drag cards between stages (mouse, touch, or keyboard) or use the modal stage buttons. Cards are not reorderable inside a column and positions are not saved. | Home → Kanban Board |
 | Insights: response rate, pipeline by stage, weekly activity | /insights |
 | Saved job alerts (create and list) | /alerts |
 | Profile, skills and projects | /settings |
@@ -21,12 +21,11 @@ Momentum keeps every job application visible as a next action. You add the roles
 The **Career Intelligence** screens (Career Digital Twin, Career Time Machine, Reverse Job Search, job-description "truth layer", recruiter simulation) and the 3D career object on the home page are **concept mock-ups**. They show sample output; they are not working features. Treat them as a design exploration, not as functionality.
 
 Also not built yet:
-- Drag-and-drop on the Kanban board (cards move with the stage buttons)
 - A guest or demo mode, so the app currently needs a sign-in
 
 ## AI use
 
-Built with the AI tools **Replit**, **Lovable** and **Antigravity**, together with my own coding.
+Built with the AI tools **Replit**, **Lovable** and **Antigravity**, together with my own coding. Kanban drag-and-drop was built with Antigravity from my spec; I reviewed and tested it.
 
 ---
 
