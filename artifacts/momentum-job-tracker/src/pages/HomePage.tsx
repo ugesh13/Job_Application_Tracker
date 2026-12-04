@@ -1,5 +1,7 @@
 import { useState, useMemo, type ChangeEvent, type FormEvent } from 'react';
 import { KanbanBoard } from '@/components/KanbanBoard';
+import { useToast } from '@/hooks/use-toast';
+import { moveJobToStage } from '@/lib/kanban';
 import { Link } from 'wouter';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -106,6 +108,7 @@ const SANDBOX_SCENARIOS = [
 
 export default function HomePage() {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const { jobs, profile, dashboard } = useWorkspaceData();
 
   // Career Intelligence Data
@@ -134,9 +137,31 @@ export default function HomePage() {
   const deleteJob = useDeleteJob();
 
   const handleUpdateJobStage = (job: Job, stage: Stage) => {
+    if (job.stage === stage) return;
+
+    const jobsQueryKey = getListJobsQueryKey();
+    const previousJobs = queryClient.getQueryData<Job[]>(jobsQueryKey);
+
+    queryClient.setQueryData<Job[]>(jobsQueryKey, (current) =>
+      current ? moveJobToStage(current, job.id, stage) : current
+    );
+
     updateJob.mutate(
       { id: job.id, data: { stage } },
-      { onSuccess: () => queryClient.invalidateQueries({ queryKey: getListJobsQueryKey() }) }
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: jobsQueryKey });
+          queryClient.invalidateQueries({ queryKey: getGetDashboardQueryKey() });
+        },
+        onError: () => {
+          queryClient.setQueryData(jobsQueryKey, previousJobs);
+          toast({
+            variant: 'destructive',
+            title: 'Could not move job',
+            description: 'Your changes were rolled back. Please try again.',
+          });
+        },
+      }
     );
   };
 
