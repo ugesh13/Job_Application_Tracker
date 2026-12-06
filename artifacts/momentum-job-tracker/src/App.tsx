@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Route, Switch } from 'wouter';
+import { Route, Router as WouterRouter, Switch } from 'wouter';
+import { DEMO_BASE, isDemoMode } from './lib/demo/mode';
+import { DemoBanner } from './components/DemoBanner';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -36,6 +38,7 @@ function Router() {
   return (
     <ErrorBoundary>
       <AppShell>
+        <DemoBanner />
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/career-intelligence" component={CareerIntelligencePage} />
@@ -51,11 +54,15 @@ function Router() {
 }
 
 function App() {
+  const demo = isDemoMode();
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <AuthProvider>
-          <Router />
+          {/* In demo mode every route lives under /demo, so a reload or a shared link keeps working. */}
+          <WouterRouter base={demo ? DEMO_BASE : ''}>
+            <Router />
+          </WouterRouter>
           <Toaster />
         </AuthProvider>
       </TooltipProvider>
