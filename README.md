@@ -10,7 +10,7 @@ Momentum keeps every job application visible as a next action. You add the roles
 |---|---|
 | Add, edit and delete applications, stored in Postgres per user | Home |
 | **Stage timeline** (Wishlist, Applied, Interview, Offer, Closed) | Home → Stage Timeline |
-| **Kanban board**: one column per stage; open a card and move it to another stage with the stage buttons | Home → Kanban Board |
+| **Kanban board**: one column per stage; drag cards between stages (mouse, touch, or keyboard) or use the modal stage buttons. Cards are not reorderable inside a column and positions are not saved. | Home → Kanban Board |
 | Insights: response rate, pipeline by stage, weekly activity | /insights |
 | Saved job alerts (create and list) | /alerts |
 | Profile, skills and projects | /settings |
@@ -20,13 +20,22 @@ Momentum keeps every job application visible as a next action. You add the roles
 
 The **Career Intelligence** screens (Career Digital Twin, Career Time Machine, Reverse Job Search, job-description "truth layer", recruiter simulation) and the 3D career object on the home page are **concept mock-ups**. They show sample output; they are not working features. Treat them as a design exploration, not as functionality.
 
-Also not built yet:
-- Drag-and-drop on the Kanban board (cards move with the stage buttons)
-- A guest or demo mode, so the app currently needs a sign-in
+## Try the demo without signing in
+
+Open **https://momentum-job-tracker.vercel.app/demo** (or press **Try the demo, no sign-in** on the login page). No account is needed.
+
+- It opens the full app with about a dozen sample applications across all five stages, so the stage timeline, Kanban board, Insights and the other pages have something to show.
+- Drag a card to another stage on the Kanban board. Changes are saved in your browser (`localStorage`) and survive a reload. Nothing is sent to the server or the database, and no sign-in or new secret is involved.
+- A banner reads "Demo mode. Data stays in your browser. Sign in to save." **Reset demo** restores the sample data.
+- Cards can move between stages only; they cannot be reordered inside a column.
+- The Career Intelligence screens are still concept mock-ups. In the demo they show fixed sample output (no AI model is called).
+- Clearing site data, or using another browser or device, starts you from the sample data again.
+
+How it works: when the URL starts with `/demo`, the API client sends requests to a small in-browser handler (`src/lib/demo/`) instead of the Express server. Real signed-in use is unchanged.
 
 ## AI use
 
-Built with the AI tools **Replit**, **Lovable** and **Antigravity**, together with my own coding.
+Built with the AI tools **Replit**, **Lovable** and **Antigravity**, together with my own coding. Kanban drag-and-drop was built with Antigravity from my spec; I reviewed and tested it. The no-sign-in demo mode was written with Claude Code (Anthropic) at my request; I reviewed it and ran it in a browser.
 
 ---
 

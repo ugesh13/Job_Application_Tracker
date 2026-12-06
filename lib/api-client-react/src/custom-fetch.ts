@@ -17,6 +17,17 @@ const DEFAULT_JSON_ACCEPT = "application/json, application/problem+json";
 
 let _baseUrl: string | null = null;
 let _authTokenGetter: AuthTokenGetter | null = null;
+let _requestHandler: RequestHandler | null = null;
+
+/**
+ * A local request handler. When one is registered, every request goes to it
+ * instead of the network. The demo mode uses this to answer API calls from
+ * browser storage, so a visitor without an account never reaches the server.
+ */
+export type RequestHandler = (
+  url: string,
+  init: RequestInit & { method: string },
+) => Promise<Response> | Response;
 
 /**
  * Set a base URL that is prepended to every relative request URL
@@ -42,6 +53,18 @@ export function setBaseUrl(url: string | null): void {
  */
 export function setAuthTokenGetter(getter: AuthTokenGetter | null): void {
   _authTokenGetter = getter;
+}
+
+/**
+ * Register a local request handler (see `RequestHandler`), or pass `null` to
+ * send requests to the network again.
+ */
+export function setRequestHandler(handler: RequestHandler | null): void {
+  _requestHandler = handler;
+}
+
+export function hasRequestHandler(): boolean {
+  return _requestHandler !== null;
 }
 
 function isRequest(input: RequestInfo | URL): input is Request {
@@ -360,7 +383,9 @@ export async function customFetch<T = unknown>(
 
   const requestInfo = { method, url: resolveUrl(input) };
 
-  const response = await fetch(input, { ...init, method, headers });
+  const response = _requestHandler
+    ? await _requestHandler(requestInfo.url, { ...init, method, headers })
+    : await fetch(input, { ...init, method, headers });
 
   if (!response.ok) {
     const errorData = await parseErrorBody(response, method);

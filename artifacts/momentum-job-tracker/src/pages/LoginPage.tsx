@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import { Zap, Github, Phone, ArrowRight, ArrowLeft } from "lucide-react";
+import { Zap, Github, Phone, ArrowRight, ArrowLeft, Play } from "lucide-react";
 import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from "firebase/auth";
 
 export default function LoginPage() {
@@ -99,6 +99,20 @@ export default function LoginPage() {
 
         {!phoneMode ? (
           <div className="mt-8 flex w-full flex-col gap-3">
+            <a
+              href="/demo"
+              data-testid="try-demo"
+              className="flex w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 py-4 text-[14px] font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+            >
+              <Play className="h-5 w-5" />
+              Try the demo, no sign-in
+            </a>
+            <p className="-mt-2 text-center text-[12px] text-muted-foreground">
+              Sample data only. Your changes stay in your browser.
+            </p>
+
+            <div className="relative my-1 w-full"><div className="absolute inset-0 flex items-center"><span className="w-full border-t border-border" /></div></div>
+
             <button
               type="button"
               onClick={async () => {
