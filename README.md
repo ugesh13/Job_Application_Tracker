@@ -1,8 +1,14 @@
 # Momentum: job application tracker
 
-**Live:** https://momentum-job-tracker.vercel.app (sign-in required: Google, GitHub or phone)
+**Live:** https://momentum-job-tracker.vercel.app (sign-in required: Google, GitHub or phone) · **[Try the demo without sign-in](https://momentum-job-tracker.vercel.app/demo)**
 
 Momentum keeps every job application visible as a next action. You add the roles you applied to, move them through stages, and see where your search is stalling.
+
+## Screenshots
+
+| Kanban Board | Stage Timeline | Insights |
+| :---: | :---: | :---: |
+| ![Momentum Kanban board](docs/screenshots/kanban.jpg) | ![Momentum stage timeline](docs/screenshots/timeline.jpg) | ![Momentum insights](docs/screenshots/insights.jpg) |
 
 ## What works
 

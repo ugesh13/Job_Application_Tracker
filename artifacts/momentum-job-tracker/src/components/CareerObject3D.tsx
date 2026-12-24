@@ -30,6 +30,7 @@ export default function CareerObject3D() {
   const [activeHoverNode, setActiveHoverNode] = useState<OrbitNodeData | null>(null);
   const [screenPositions, setScreenPositions] = useState<Record<string, { x: number; y: number; visible: boolean }>>({});
   const [heroLabelOpacity, setHeroLabelOpacity] = useState(1);
+  const [webglAvailable, setWebglAvailable] = useState(true);
   const activeHoverRef = useRef<OrbitNodeData | null>(null);
 
   useEffect(() => {
@@ -40,7 +41,29 @@ export default function CareerObject3D() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setWebglAvailable(false);
+      return;
+    }
+
     let animationFrameId: number;
+    let renderer: THREE.WebGLRenderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      // Fallback to CSS gradient backdrop when WebGL is disabled or unavailable.
+      setWebglAvailable(false);
+      return;
+    }
 
     // --- Scene Setup ---
     const scene = new THREE.Scene();
@@ -58,16 +81,17 @@ export default function CareerObject3D() {
     // Camera positioned with deeper field of view so the 3D crystal forms a graceful backdrop
     camera.position.set(0, 0.2, 8.8);
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(getViewportWidth(), getViewportHeight());
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      cancelAnimationFrame(animationFrameId);
+      setWebglAvailable(false);
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
 
     // --- Lighting ---
     const ambientLight = new THREE.AmbientLight(0x0d2137, 2.8);
@@ -380,6 +404,7 @@ export default function CareerObject3D() {
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
 
       glassGeo.dispose();
       glassMat.dispose();
@@ -401,10 +426,12 @@ export default function CareerObject3D() {
         Strictly positioned in background (-z-10), behind all content, letters, and cards across all sections
       */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden w-screen h-screen">
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 h-full w-full pointer-events-none"
-        />
+        {webglAvailable && (
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 h-full w-full pointer-events-none"
+          />
+        )}
 
         {/* Cinematic Atmospheric Ambient Radiance */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(6,182,212,0.1),transparent_70%)]" />
@@ -413,7 +440,7 @@ export default function CareerObject3D() {
       </div>
 
       {/* Interactive 2D Screen Space Orbit Labels (Strictly placed at z-0, behind hero text and all page content) */}
-      {heroLabelOpacity > 0.05 && (
+      {webglAvailable && heroLabelOpacity > 0.05 && (
         <div
           style={{ opacity: heroLabelOpacity }}
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden w-screen h-screen transition-opacity duration-200"

@@ -50,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
             <span className="tracking-tight font-extrabold text-slate-100">Momentum</span>
             <span className="hidden sm:inline-block rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-[9px] font-mono-ui uppercase tracking-widest text-slate-400">
-              CareerOS
+              Tracker
             </span>
           </Link>
 

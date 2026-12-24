@@ -204,7 +204,7 @@ export default function HomePage() {
           {/* Large Cinematic Brand Header */}
           <div className="relative z-20 inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-[#06101e]/80 px-3.5 py-1.5 text-xs font-mono-ui uppercase tracking-widest text-cyan-300 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" aria-hidden="true" />
-            <span className="font-medium">AI Career Operating System</span>
+            <span className="font-medium">Job Application Tracker</span>
           </div>
 
           {/* Big Cinematic Brand Display Typography */}
