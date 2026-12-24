@@ -22,7 +22,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navLinks = [
     { href: '/', label: 'Home', icon: Sparkles },
     { href: '/search', label: 'Discover', icon: Compass },
-    { href: '/career-intelligence', label: 'Career Twin', icon: Brain, highlight: true },
     { href: '/insights', label: 'Insights', icon: TrendingUp },
     { href: '/alerts', label: 'Alerts', icon: Bell },
   ];
