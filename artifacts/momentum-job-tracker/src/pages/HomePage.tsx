@@ -214,44 +214,220 @@ export default function HomePage() {
 
           {/* Hero Copy */}
           <h1 className="relative z-20 mt-2 font-display text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-tight text-white max-w-3xl mx-auto leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-            Your career, <br className="hidden sm:inline" />
+            Every application, <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-teal-200">
-              understood.
+              one pipeline.
             </span>
           </h1>
 
           <p className="relative z-20 mt-4 text-[15px] sm:text-[18px] text-slate-200 max-w-xl mx-auto font-normal leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
-            Stop applying blindly. Understand where you fit, what you&apos;re missing, and what you could become next.
+            Track roles across Wishlist, Applied, Interview, Offer, and Closed with a stage timeline, Kanban board, insights, and saved alerts.
           </p>
 
           {/* Hero CTAs */}
           <div className="relative z-20 mt-7 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/career-intelligence"
+            <a
+              href="#applications"
               className="group flex items-center gap-2.5 rounded-full bg-cyan-500 px-7 py-3 text-[14px] font-bold text-slate-950 shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all hover:bg-cyan-400 hover:scale-[1.02] active:scale-[0.98]"
             >
-              <span>Explore My Career</span>
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+              <span>Open Kanban &amp; Timeline</span>
+              <ArrowDown size={16} className="group-hover:translate-y-0.5 transition-transform" />
+            </a>
 
             <a
-              href="#section-intro"
+              href="#mockups"
               className="flex items-center gap-2 rounded-full border border-white/15 bg-[#081220]/80 px-6 py-3 text-[14px] font-semibold text-slate-200 backdrop-blur-md transition hover:bg-white/[0.12] hover:text-white shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
             >
-              <span>See How It Works</span>
-              <ArrowDown size={14} className="text-slate-400" />
+              <span>Concept Mock-Ups</span>
+              <ArrowRight size={14} className="text-slate-400" />
             </a>
           </div>
 
-          {/* Subtle Cosmic Status Indicator */}
+          {/* Real working features summary */}
           <div className="relative z-20 mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-mono-ui text-slate-300">
-            <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" /> 8 Career Intelligence Vectors</span>
+            <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" /> Stage Timeline</span>
             <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
-            <span className="hidden sm:flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Verifiable Proof Engine</span>
+            <span className="hidden sm:flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Kanban Board</span>
             <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
-            <span className="hidden sm:flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true" /> Real-Time Market Fit</span>
+            <span className="hidden sm:flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true" /> Insights &amp; Alerts</span>
           </div>
         </section>
+
+      {/* =========================================================================
+          APPLICATION TRACKER: STAGE TIMELINE & KANBAN
+          ========================================================================= */}
+      <section id="applications" className="max-w-6xl mx-auto scroll-mt-28">
+        <div className="rounded-3xl border border-white/[0.08] bg-[#070F1B]/80 p-7 sm:p-10 backdrop-blur-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-mono-ui uppercase tracking-widest text-cyan-400 font-semibold">
+                Live Pipeline
+              </div>
+              <h2 className="mt-1 font-display text-[28px] sm:text-[36px] font-bold text-white tracking-tight">
+                Active Applications
+              </h2>
+              <p className="mt-1 text-[13px] text-slate-400">
+                Track your active conversations, next best actions, and interview stages with deep intelligence.
+              </p>
+            </div>
+
+            {/* View Switcher: Timeline vs Kanban (Segmented Control) */}
+            <div
+              role="tablist"
+              aria-label="Application pipeline view"
+              className="inline-flex items-center rounded-full border border-white/10 bg-[#050A14] p-1 shadow-inner w-fit"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-timeline"
+                aria-selected={trackerTab === 'timeline'}
+                aria-controls="applications-panel"
+                onClick={() => setTrackerTab('timeline')}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+                  trackerTab === 'timeline'
+                    ? 'bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Stage Timeline
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-kanban"
+                aria-selected={trackerTab === 'kanban'}
+                aria-controls="applications-panel"
+                onClick={() => setTrackerTab('kanban')}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+                  trackerTab === 'kanban'
+                    ? 'bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Kanban Board
+              </button>
+            </div>
+          </div>
+
+          {/* Timeline View (The new requested design) */}
+          {trackerTab === 'timeline' ? (
+            jobs.length === 0 ? (
+              <div className="mt-8 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-8 text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-400">
+                  <BriefcaseBusiness size={24} aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-base font-semibold text-white">No active applications yet</h3>
+                <p className="mt-1 text-sm text-slate-400 max-w-md mx-auto">
+                  Start tracking your job search by adding applications, or browse roles matching your verified skills.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsCreatingJob(true)}
+                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-400 transition shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                  >
+                    <Plus size={14} aria-hidden="true" /> Add Application
+                  </button>
+                  <Link
+                    href="/search"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/[0.05] transition"
+                  >
+                    Discover Matching Roles
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div id="applications-panel" role="tabpanel" aria-labelledby="tab-timeline" className="mt-10 space-y-8">
+                {timelineStages.map((stageKey) => {
+                  const stageJobs = jobs.filter((j) => j.stage === stageKey);
+                  const stageTitle = stages.find((s) => s.id === stageKey)?.label || stageKey;
+                  const isOffered = stageKey === 'offer';
+                  const isRejected = stageKey === 'rejected';
+
+                  return (
+                    <div key={stageKey} className="relative pl-8 border-l border-white/[0.12] pb-6 last:pb-0">
+                      {/* Glowing Node Beacon on Timeline */}
+                      <div
+                        className={`absolute -left-[9px] top-0 h-4 w-4 rounded-full border-2 transition-all ${
+                          stageJobs.length > 0
+                            ? isOffered
+                              ? 'bg-emerald-400 border-emerald-300 shadow-[0_0_12px_#34d399]'
+                              : isRejected
+                              ? 'bg-rose-500 border-rose-400 shadow-[0_0_12px_#f43f5e]'
+                              : 'bg-cyan-400 border-cyan-300 shadow-[0_0_12px_#22d3ee]'
+                            : 'bg-[#050A14] border-slate-600'
+                        }`}
+                      />
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <h3 className="font-bold text-[17px] text-white capitalize">{stageTitle}</h3>
+                          <span className="rounded-full bg-white/[0.06] border border-white/10 px-2 py-0.5 text-xs font-mono-ui text-slate-300">
+                            {stageJobs.length}
+                          </span>
+                        </div>
+                      </div>
+
+                      {stageJobs.length === 0 ? (
+                        <div className="mt-2 text-xs text-slate-500 italic">No roles in this stage.</div>
+                      ) : (
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                          {stageJobs.map((job) => (
+                            <div
+                              key={job.id}
+                              onClick={() => setSelectedJobId(job.id)}
+                              className="cursor-pointer rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition-all hover:border-cyan-500/30 hover:bg-[#071324]/60 hover:scale-[1.01]"
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="font-bold text-[14px] text-white truncate">{job.title}</span>
+                                <span className="text-xs text-cyan-400 font-semibold">{job.company}</span>
+                              </div>
+                              <div className="mt-2 text-xs text-slate-400 flex items-center gap-1.5">
+                                <MapPin size={12} /> {job.location || 'Remote'}
+                              </div>
+                              <div className="mt-3 rounded-lg bg-cyan-950/30 border border-cyan-500/20 p-2 text-xs text-slate-300">
+                                <strong className="text-cyan-400">Next: </strong>
+                                {job.nextAction || 'Follow up with recruiter'}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )
+          ) : (
+            /* Kanban Board View */
+            <KanbanBoard
+              jobs={jobs}
+              onOpenJob={setSelectedJobId}
+              onMoveJob={(jobId, stage) => {
+                const job = jobs.find((j) => j.id === jobId);
+                if (job) handleUpdateJobStage(job, stage);
+              }}
+            />
+          )}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          CONCEPT MOCK-UPS BANNER
+          ========================================================================= */}
+      <section id="mockups" className="max-w-6xl mx-auto scroll-mt-28">
+        <div className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] px-6 py-4 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-mono-ui uppercase tracking-widest text-amber-300 font-semibold">
+              Concept Mock-Ups — Sample Data Only (Not Implemented)
+            </div>
+            <p className="mt-1 text-[13px] text-slate-300">
+              Everything below this line is a static UI exploration. No AI model is called. The working tracker (Stage Timeline, Kanban Board, Insights, and Alerts) is above.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================================
           02 — INTRODUCTION: MORE THAN A JOB TRACKER
@@ -796,166 +972,6 @@ export default function HomePage() {
               <div className="flex items-center gap-2"><CheckCircle2 size={13} className="text-emerald-400" /> Updated Career Strategy</div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          APPLICATION TRACKER: STAGE TIMELINE & KANBAN
-          ========================================================================= */}
-      <section id="applications" className="max-w-6xl mx-auto scroll-mt-28">
-        <div className="rounded-3xl border border-white/[0.08] bg-[#070F1B]/80 p-7 sm:p-10 backdrop-blur-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="text-[11px] font-mono-ui uppercase tracking-widest text-cyan-400 font-semibold">
-                Live Pipeline
-              </div>
-              <h2 className="mt-1 font-display text-[28px] sm:text-[36px] font-bold text-white tracking-tight">
-                Active Applications
-              </h2>
-              <p className="mt-1 text-[13px] text-slate-400">
-                Track your active conversations, next best actions, and interview stages with deep intelligence.
-              </p>
-            </div>
-
-            {/* View Switcher: Timeline vs Kanban (Segmented Control) */}
-            <div
-              role="tablist"
-              aria-label="Application pipeline view"
-              className="inline-flex items-center rounded-full border border-white/10 bg-[#050A14] p-1 shadow-inner w-fit"
-            >
-              <button
-                type="button"
-                role="tab"
-                id="tab-timeline"
-                aria-selected={trackerTab === 'timeline'}
-                aria-controls="applications-panel"
-                onClick={() => setTrackerTab('timeline')}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
-                  trackerTab === 'timeline'
-                    ? 'bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Stage Timeline
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="tab-kanban"
-                aria-selected={trackerTab === 'kanban'}
-                aria-controls="applications-panel"
-                onClick={() => setTrackerTab('kanban')}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
-                  trackerTab === 'kanban'
-                    ? 'bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Kanban Board
-              </button>
-            </div>
-          </div>
-
-          {/* Timeline View (The new requested design) */}
-          {trackerTab === 'timeline' ? (
-            jobs.length === 0 ? (
-              <div className="mt-8 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-8 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-400">
-                  <BriefcaseBusiness size={24} aria-hidden="true" />
-                </div>
-                <h3 className="mt-3 text-base font-semibold text-white">No active applications yet</h3>
-                <p className="mt-1 text-sm text-slate-400 max-w-md mx-auto">
-                  Start tracking your job search by adding applications, or browse roles matching your verified skills.
-                </p>
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setIsCreatingJob(true)}
-                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-400 transition shadow-[0_0_15px_rgba(6,182,212,0.3)]"
-                  >
-                    <Plus size={14} aria-hidden="true" /> Add Application
-                  </button>
-                  <Link
-                    href="/search"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/[0.05] transition"
-                  >
-                    Discover Matching Roles
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div id="applications-panel" role="tabpanel" aria-labelledby="tab-timeline" className="mt-10 space-y-8">
-                {timelineStages.map((stageKey) => {
-                  const stageJobs = jobs.filter((j) => j.stage === stageKey);
-                  const stageTitle = stages.find((s) => s.id === stageKey)?.label || stageKey;
-                  const isOffered = stageKey === 'offer';
-                  const isRejected = stageKey === 'rejected';
-
-                  return (
-                    <div key={stageKey} className="relative pl-8 border-l border-white/[0.12] pb-6 last:pb-0">
-                      {/* Glowing Node Beacon on Timeline */}
-                      <div
-                        className={`absolute -left-[9px] top-0 h-4 w-4 rounded-full border-2 transition-all ${
-                          stageJobs.length > 0
-                            ? isOffered
-                              ? 'bg-emerald-400 border-emerald-300 shadow-[0_0_12px_#34d399]'
-                              : isRejected
-                              ? 'bg-rose-500 border-rose-400 shadow-[0_0_12px_#f43f5e]'
-                              : 'bg-cyan-400 border-cyan-300 shadow-[0_0_12px_#22d3ee]'
-                            : 'bg-[#050A14] border-slate-600'
-                        }`}
-                      />
-
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                          <h3 className="font-bold text-[17px] text-white capitalize">{stageTitle}</h3>
-                          <span className="rounded-full bg-white/[0.06] border border-white/10 px-2 py-0.5 text-xs font-mono-ui text-slate-300">
-                            {stageJobs.length}
-                          </span>
-                        </div>
-                      </div>
-
-                      {stageJobs.length === 0 ? (
-                        <div className="mt-2 text-xs text-slate-500 italic">No roles in this stage.</div>
-                      ) : (
-                        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                          {stageJobs.map((job) => (
-                            <div
-                              key={job.id}
-                              onClick={() => setSelectedJobId(job.id)}
-                              className="cursor-pointer rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition-all hover:border-cyan-500/30 hover:bg-[#071324]/60 hover:scale-[1.01]"
-                            >
-                              <div className="flex items-center justify-between">
-                                <span className="font-bold text-[14px] text-white truncate">{job.title}</span>
-                                <span className="text-xs text-cyan-400 font-semibold">{job.company}</span>
-                              </div>
-                              <div className="mt-2 text-xs text-slate-400 flex items-center gap-1.5">
-                                <MapPin size={12} /> {job.location || 'Remote'}
-                              </div>
-                              <div className="mt-3 rounded-lg bg-cyan-950/30 border border-cyan-500/20 p-2 text-xs text-slate-300">
-                                <strong className="text-cyan-400">Next: </strong>
-                                {job.nextAction || 'Follow up with recruiter'}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )
-          ) : (
-            /* Kanban Board View */
-            <KanbanBoard
-              jobs={jobs}
-              onOpenJob={setSelectedJobId}
-              onMoveJob={(jobId, stage) => {
-                const job = jobs.find((j) => j.id === jobId);
-                if (job) handleUpdateJobStage(job, stage);
-              }}
-            />
-          )}
         </div>
       </section>
 
